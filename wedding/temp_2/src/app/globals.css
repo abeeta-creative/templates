@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --kaba-burgundy: #5A1728;
+  --kaba-wine: #35101C;
+  --kaba-gold: #C6A15B;
+  --kaba-soft-gold: #E0C58B;
+  --kaba-ivory: #F8F3E9;
+  --kaba-cream: #EDE3D2;
+  --kaba-charcoal: #211B1B;
+  --background: #F8F3E9;
+  --foreground: #211B1B;
+}
+
+@theme inline {
+  --color-burgundy: var(--kaba-burgundy);
+  --color-wine: var(--kaba-wine);
+  --color-gold: var(--kaba-gold);
+  --color-soft-gold: var(--kaba-soft-gold);
+  --color-ivory: var(--kaba-ivory);
+  --color-cream: var(--kaba-cream);
+  --color-charcoal: var(--kaba-charcoal);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-serif: var(--font-cormorant), var(--font-ethiopic), Georgia, serif;
+  --font-sans: var(--font-jakarta), var(--font-ethiopic), system-ui, sans-serif;
+  --font-ethiopic: var(--font-ethiopic), serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--kaba-ivory);
+  color: var(--kaba-charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--kaba-ivory);
+  color: var(--kaba-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle Ethiopian tilf/tibeb geometric weave background pattern */
+.tibeb-subtle-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(198, 161, 91, 0.14) 1px, transparent 0),
+    linear-gradient(135deg, rgba(90, 23, 40, 0.025) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(90, 23, 40, 0.025) 25%, transparent 25%);
+  background-size: 28px 28px, 56px 56px, 56px 56px;
+}
+
+/* Subtle woven border band inspired by Ethiopian tibeb trim */
+.tibeb-band {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(198, 161, 91, 0.72) 0px,
+      rgba(198, 161, 91, 0.72) 8px,
+      rgba(90, 23, 40, 0.9) 8px,
+      rgba(90, 23, 40, 0.9) 12px,
+      rgba(224, 197, 139, 0.8) 12px,
+      rgba(224, 197, 139, 0.8) 14px,
+      rgba(53, 16, 28, 0.92) 14px,
+      rgba(53, 16, 28, 0.92) 22px
+    );
+}
+
+/* Custom subtle selection styling */
+::selection {
+  background-color: rgba(90, 23, 40, 0.18);
+  color: #35101C;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid #C6A15B;
+  outline-offset: 3px;
+}
