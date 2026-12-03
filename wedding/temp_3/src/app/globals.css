@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --bg-espresso: #15110d;
+  --bg-umber: #1f1913;
+  --bg-ivory: #f6f0e6;
+  --bg-linen: #ede4d5;
+  --bg-sand: #e3d6c1;
+  --ink-espresso: #231c15;
+  --ink-bark: #5a4a3a;
+  --ink-ivory: #f5efe6;
+  --accent-bronze: #b68e56;
+  --accent-bronze-light: #d1ad77;
+  --accent-olive: #4a5c47;
+  --accent-terracotta: #8e5438;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-espresso);
+    color: var(--ink-espresso);
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-ivory);
+    color: var(--ink-espresso);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  .font-ethiopic {
+    font-family: "Noto Serif Ethiopic", "Cormorant Garamond", serif;
+  }
+}
+
+/* Subtle Ethiopian woven border hairline pattern */
+.tibeb-rule {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(182, 142, 86, 0.55) 0px,
+    rgba(182, 142, 86, 0.55) 6px,
+    transparent 6px,
+    transparent 10px,
+    rgba(74, 92, 71, 0.45) 10px,
+    rgba(74, 92, 71, 0.45) 14px,
+    transparent 14px,
+    transparent 18px
+  );
+  height: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ede4d5;
+}
+::-webkit-scrollbar-thumb {
+  background: #a58b6c;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #846a4d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
