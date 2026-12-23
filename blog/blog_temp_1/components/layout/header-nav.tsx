@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { createPortal } from "react-dom";
 
 export function HeaderNav() {
   const pathname = usePathname();
@@ -86,15 +87,18 @@ export function HeaderNav() {
         </button>
       </div>
 
-      {/* Mobile drawer overlay */}
-      {mobileOpen && (
-        <div
-          id="mobile-navigation-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          className="fixed inset-x-0 top-[73px] bottom-0 z-50 bg-background border-t border-border overflow-y-auto lg:hidden"
-        >
+
+
+      {mobileOpen &&
+  typeof document !== "undefined" &&
+  createPortal(
+    <div
+      id="mobile-navigation-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation"
+      className="fixed inset-x-0 top-[73px] bottom-0 z-[99999] bg-background border-t border-border overflow-y-auto lg:hidden"
+    >
           <div className="editorial-container py-10 flex flex-col justify-between min-h-full">
             <div>
               <p className="text-[11px] uppercase tracking-[0.18em] text-subtle mb-6">
@@ -142,8 +146,9 @@ export function HeaderNav() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+    </div>,
+    document.body
+  )}
     </>
   );
 }
